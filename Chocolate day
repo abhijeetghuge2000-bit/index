@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chocolate Day 🍫 Motki Bubu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+ margin:0;
+ font-family:"Segoe UI",sans-serif;
+ background:linear-gradient(135deg,#5a2a0c,#a0522d);
+ color:white;
+ text-align:center;
+ overflow-x:hidden;
+}
+
+.container{
+ padding:35px 20px;
+ max-width:800px;
+ margin:auto;
+}
+
+.card{
+ background:rgba(255,255,255,0.15);
+ border-radius:25px;
+ padding:30px;
+ margin:25px 0;
+}
+
+button{
+ background:#fff;
+ color:#5a2a0c;
+ border:none;
+ padding:12px 28px;
+ border-radius:25px;
+ font-size:17px;
+ cursor:pointer;
+ margin:8px;
+}
+
+button:hover{transform:scale(1.1);}
+
+.hidden{display:none;}
+
+/* Chocolate rain */
+.choco{
+ position:fixed;
+ top:-20px;
+ animation:fall 6s linear infinite;
+ pointer-events:none;
+}
+
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* shake tease */
+.shake{animation:shake 0.4s;}
+@keyframes shake{
+ 0%{transform:translateX(0);}
+ 25%{transform:translateX(6px);}
+ 50%{transform:translateX(-6px);}
+ 75%{transform:translateX(6px);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Hey Motki Bubu 🍫😌</h1>
+
+<div class="card">
+ <h2>Chocolate Day Logic 😏</h2>
+ <p>
+ Chocolate meetha hota hai…  
+ <br>par Motki Bubu usse bhi zyada sweet hai 🤭  
+ </p>
+ <button onclick="start()">Continue 😌</button>
+</div>
+
+<div class="card hidden" id="q1">
+ <h2>Choose your chocolate 🍫</h2>
+ <p>Motka Dudu tumhe kya khilaye?</p>
+
+ <button onclick="next()">Dairy Milk 😍</button>
+ <button onclick="next()">KitKat 🤤</button>
+ <button onclick="next()">Motka Dudu 😏</button>
+</div>
+
+<div class="card hidden" id="q2">
+ <h2>Important Question 😈</h2>
+ <p>Motki Bubu zyada sweet kaun?</p>
+
+ <button onclick="next2()">Chocolate 🍫</button>
+ <button onclick="next2()">Main 😌</button>
+</div>
+
+<div class="card hidden" id="final">
+ <h2>🍫 FINAL RESULT 🍫</h2>
+
+ <p>
+ Chocolate melt hota hai…  
+ par Motka Dudu ka dil sirf Motki Bubu ke liye melt hota hai 😌❤️
+ </p>
+
+ <h1>HAPPY CHOCOLATE DAY MOTKI BUBU 🍫</h1>
+ <h2>I LOVE YOU 😘</h2>
+
+ <button onclick="celebrate()">Give Unlimited Chocolates 🍫</button>
+ <button onclick="run(this)">NO DIET 😤</button>
+</div>
+
+</div>
+
+<script>
+
+function start(){
+ document.querySelectorAll(".card")[0].classList.add("hidden");
+ document.getElementById("q1").classList.remove("hidden");
+}
+
+function next(){
+ document.getElementById("q1").classList.add("hidden");
+ document.getElementById("q2").classList.remove("hidden");
+}
+
+function next2(){
+ document.getElementById("q2").classList.add("hidden");
+ document.getElementById("final").classList.remove("hidden");
+}
+
+/* chocolate rain */
+function celebrate(){
+ for(let i=0;i<70;i++){
+  let c=document.createElement("div");
+  c.className="choco";
+  c.innerHTML="🍫";
+  c.style.left=Math.random()*100+"vw";
+  c.style.fontSize=Math.random()*30+20+"px";
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),6000);
+ }
+}
+
+/* annoying no button */
+function run(btn){
+ btn.style.position="absolute";
+ btn.style.left=Math.random()*80+"%";
+ btn.style.top=Math.random()*80+"%";
+}
+
+/* random teasing shake */
+setInterval(()=>{
+ document.body.classList.add("shake");
+ setTimeout(()=>document.body.classList.remove("shake"),300);
+},6000);
+
+</script>
+
+</body>
+</html>
